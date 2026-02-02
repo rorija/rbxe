@@ -76,7 +76,7 @@ body {
 .container {
   height: calc(100vh - 70px);
   width: 100%;
-  background-image: url(../images/backgroud.jpeg);
+  background-image: url(.../backgroud.jpeg);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -376,3 +376,4 @@ img {
     transform: rotate(360deg); 
   }
 }
+
