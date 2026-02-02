@@ -16,12 +16,11 @@ rbxbtn.parentElement.appendChild(loadingSpinner);
 
 let isFetching = false;
 
-let audio_btn =  document.querySelector(".audio_btn").addEventListener("click", function () {
+let audio_btn = document.querySelector(".audio_btn").addEventListener("click", function () {
     let audio = document.querySelector(".audio-element");
 
     if (audio.paused) {
         audio.play();
-
     } else {
         audio.pause();
     }
@@ -107,7 +106,6 @@ async function fetchProfile() {
     }
 
     loadingSpinner.style.display = "none";
-
     isFetching = false;
     rbxbtn.disabled = false;
 }
@@ -166,4 +164,3 @@ let showbox3 = () => {
 let showbox4 = () => {
     box4.style.display = "flex";
 };
-
