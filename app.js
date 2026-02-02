@@ -45,7 +45,7 @@ async function fetchProfile() {
 
     try {
         let response = await fetch(
-            `https://corsproxy.io/?https://users.roblox.com/v1/users/search?keyword=${trimmedUsername}`
+            `https://corsproxy.io/?url=https://users.roblox.com/v1/users/search?keyword=${trimmedUsername}`
         );
         if (!response.ok) throw new Error("Failed to fetch user data");
         let data = await response.json();
@@ -54,7 +54,7 @@ async function fetchProfile() {
             let user = data.data[0];
 
             let avatarResponse = await fetch(
-                `https://corsproxy.io/?https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${user.id}&size=420x420&format=Png`
+                `https://corsproxy.io/?url=https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${user.id}&size=420x420&format=Png`
             );
             if (!avatarResponse.ok) throw new Error("Failed to fetch avatar data");
             let avatarData = await avatarResponse.json();
@@ -166,3 +166,4 @@ let showbox3 = () => {
 let showbox4 = () => {
     box4.style.display = "flex";
 };
+
