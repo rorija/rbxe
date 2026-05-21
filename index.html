@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
     <!-- Google Tag Manager -->
     <script>
       (function (w, d, s, l, i) {
@@ -12,15 +14,15 @@
         f.parentNode.insertBefore(j, f);
       })(window, document, "script", "dataLayer", "GTM-N6FL2HF8");
     </script>
-   <script type="text/javascript">
+    <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "w8j8ujrc96");
     </script>
-    
     <!-- End Google Tag Manager -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ProBlox</title>
@@ -111,18 +113,13 @@
         width: 200px !important;
       }
     </style>
-  </head>
+</head>
 
-  <body>
+<body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-N6FL2HF8"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N6FL2HF8" height="0" width="0" style="display: none; visibility: hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+
     <div class="navbar">
       <div class="profile">
         <div class="profileimg">
@@ -158,9 +155,9 @@
             <button class="getrbx">Continue</button>
             <div class="loading-spinner" style="display: none; margin-top: 5px"></div>
           </div>
-
           <p class="error-message"></p>
         </div>
+
         <div class="box1 boxanimation" style="display: none">
           <div class="loeader">
             <img class="fade-image" id="logo_player" src="" alt="">
@@ -170,7 +167,11 @@
         </div>
 
         <div class="box1 box3" style="display: none">
-          <img style="margin-bottom: 15px" class="userX01">
+          <div class="user-info-header">
+            <img class="userX01" id="avatar-img" src="">
+            <span class="user-display-name" id="display-username">Username</span>
+          </div>
+          <h3 class="action-title"><span id="action-username">User</span>, Get Your Robux Now!</h3>
 
           <div class="row">
             <div class="price">$0.00</div>
@@ -230,7 +231,6 @@
 
           <div class="audio-place">
             <b class="audio_btn"><i class="bi bi-play-circle-fill"></i></b>
-
             <audio class="audio-element" src="Tutorial.mp3"></audio>
           </div>
         </div>
@@ -246,6 +246,76 @@
     </div>
 
     <script src="app.js"></script>
-  
 
-</body></html>
+    <!-- Notification Banner & Audio Script -->
+    <div id="toast-notification">
+        <div class="toast-content">
+            <span id="toast-text">User claim 4000 Robux</span>
+        </div>
+    </div>
+    <audio id="rbx-sound" src="rbx.mp3" preload="auto"></audio>
+
+    <script>
+      const usernamesList = [
+        "DarkKnight99", "RobloxKing01", "GamerGirl_Xx", "ShadowNinja", "BloxMaster22", "EpicPlayer77", "ProSniper_007", "CoolDude404", "MegaNoob99", "ToxicViper",
+        "GhostRiderX", "StarFire_9", "NeonBlade", "IceQueen_0", "FireDragon21", "ThunderStorm", "SkyWalker88", "NightMare_x", "AlphaWolf_1", "CyberPunk_99",
+        "PixelBoy", "DiamondGirl", "GoldRush_7", "SilverSurfer", "BronzeHero", "IronFist_0", "SteelTitan", "MagicWand_x", "DarkWizard", "LightAngel",
+        "SuperMario", "SonicDash", "MarioBros", "LuigiTime", "ZeldaQuest", "LinkHero", "MasterChief", "HaloSpartan", "DoomSlayer", "KratosGod",
+        "SpiderMan_x", "IronMan_0", "CaptainAm", "ThorGod", "HulkSmash", "BlackWidow", "HawkEye_x", "DoctorStr", "BlackPanther", "AntMan_0",
+        "BatMan_x", "SuperMan_0", "WonderWoman", "FlashSpeed", "AquaMan_x", "Cyborg_0", "GreenLantern", "JokerLaugh", "HarleyQ", "PoisonIvy",
+        "VenomSym", "Carnage_x", "DeadPool_0", "Wolverine_x", "ProfX", "Magneto_x", "Mystique_0", "StormWeather", "CyclopsEye", "JeanGrey",
+        "RoguePower", "GambitCards", "BeastMode", "NightCrawler", "Colossus_x", "KittyPryde", "IceMan_0", "AngelWings", "EmmaFrost", "SabreTooth",
+        "ToadSlime", "BlobMass", "Juggernaut", "MysticArts", "NinjaTurt", "LeoSword", "RaphSai", "DonStaff", "MikeyChuck", "SplinterRat",
+        "Shredder_x", "KrangBrain", "BebopPig", "RockSteady", "FootClan", "PowerRanger", "RedRanger", "BlueRanger", "BlackRanger", "PinkRanger"
+      ];
+      const validAmounts = ["1 700", "4 500", "10 000", "50 000"];
+      
+      let audioUnlocked = false;
+      const rbxSound = document.getElementById('rbx-sound');
+      const toast = document.getElementById('toast-notification');
+      const toastText = document.getElementById('toast-text');
+
+      document.body.addEventListener('click', function() {
+        if (!audioUnlocked) {
+          rbxSound.play().then(() => {
+            rbxSound.pause();
+            rbxSound.currentTime = 0;
+            audioUnlocked = true;
+          }).catch(e => console.log(e));
+        }
+      }, { once: true });
+
+      function showNotification() {
+        const box4 = document.querySelector('.box4');
+        const isBox4Visible = window.getComputedStyle(box4).display !== 'none';
+        
+        const randomUser = usernamesList[Math.floor(Math.random() * usernamesList.length)];
+        const randomAmount = validAmounts[Math.floor(Math.random() * validAmounts.length)];
+        
+        toastText.innerText = `${randomUser} claim ${randomAmount} Robux`;
+        toast.classList.add('show');
+        
+        if (audioUnlocked && !isBox4Visible) {
+          rbxSound.currentTime = 0;
+          rbxSound.play().catch(e => console.log(e));
+        }
+
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000); 
+      }
+
+      setInterval(showNotification, 4000); 
+
+      const continueBtn = document.querySelector('.getrbx');
+      const usernameInput = document.querySelector('.username');
+      
+      continueBtn.addEventListener('click', function() {
+        if(usernameInput.value.trim() !== "") {
+          document.getElementById('display-username').innerText = usernameInput.value;
+          document.getElementById('action-username').innerText = usernameInput.value;
+        }
+      });
+    </script>
+</body>
+        </html>
