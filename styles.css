@@ -344,26 +344,26 @@ img {
 #toast-notification {
   position: fixed;
   top: -100px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #00b06f;
-  color: #fff;
-  padding: 12px 25px;
-  border-radius: 8px;
+  left: 0;
+  width: 100%;
+  background-color: #0dd61a;
+  color: #ffffff;
+  padding: 16px 20px;
   z-index: 99999;
-  font-size: 15px;
-  font-weight: 600;
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
   transition: top 0.4s ease-in-out;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: max-content;
-  max-width: 90%;
 }
 
 #toast-notification.show {
-  top: 20px;
+  top: 0;
 }
 
 /* User Profile Header (Box 3 Modification) */
@@ -371,41 +371,44 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
-  margin-bottom: 10px;
-  margin-top: 10px;
+  gap: 20px;
+  margin-bottom: 12px;
+  margin-top: 5px;
 }
 
 .user-info-header .userX01 {
-  width: 90px;
-  height: 90px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
   border: 3px solid #fff;
 }
 
 .user-display-name {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 700;
   color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .action-title {
   color: #fff;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   text-align: center;
 }
 
 @media (max-width: 400px) {
   .user-info-header .userX01 {
-    width: 75px;
-    height: 75px;
+    width: 90px;
+    height: 90px;
   }
   .user-display-name {
-    font-size: 18px;
+    font-size: 20px;
   }
   .action-title {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
