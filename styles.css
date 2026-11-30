@@ -429,3 +429,51 @@ img {
     font-size: 18px;
   }
 }
+
+/* Offer label above button */
+.offer-label {
+  font-size: 15px;
+  color: #b7b1b1;
+  margin-bottom: 14px;
+  margin-top: 4px;
+  line-height: 1.6;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* Offer button */
+.offer-btn {
+  width: 85%;
+  border-radius: 8px;
+  outline: none;
+  background-color: #00b06f;
+  border: none;
+  padding: 15px 15px;
+  margin-top: 4px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  letter-spacing: 1px;
+  font-family: "Poppins", sans-serif;
+  transition: background-color 0.3s, transform 0.15s;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.offer-btn:hover {
+  background-color: #068657;
+  transform: scale(1.03);
+}
+
+.offer-btn-loading {
+  opacity: 0.75;
+  font-style: italic;
+}
+
+@media (max-width: 400px) {
+  .offer-btn { font-size: 14px; }
+  .offer-label { font-size: 13px; }
+}

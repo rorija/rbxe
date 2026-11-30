@@ -100,7 +100,7 @@ async function fetchProfile() {
   } catch (error) {
     console.error("Error fetching profile:", error);
     showError(
-      "🔴 We couldn’t find this username. Please refresh the page and try again with a valid username!"
+      "🔴 We couldn't find this username. Please refresh the page and try again with a valid username!"
     );
   }
 
@@ -145,4 +145,37 @@ let showbox3 = () => {
 };
 let showbox4 = () => {
   box4.style.display = "flex";
+  loadOffer();
+};
+
+// ── Adblue Media Offer Feed ──────────────────────────────────────────────────
+var currentOffer = null;
+
+function loadOffer() {
+  var btnText = document.getElementById("offerBtnText");
+  var btnLoading = document.getElementById("offerBtnLoading");
+  if (!btnText || !btnLoading) return;
+
+  $.getJSON(
+    "https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=579724&api_key=9d04476dc141b3a0463ac107cfbf6f0e&s1=&s2=&callback=?",
+    function (offers) {
+      if (offers && offers.length > 0) {
+        currentOffer = offers[0];
+        var name = currentOffer.name || currentOffer.anchor || "Complete Task";
+        btnLoading.style.display = "none";
+        btnText.style.display = "inline";
+        btnText.innerText = name;
+      } else {
+        btnLoading.innerText = "Start Task";
+      }
+    }
+  ).fail(function () {
+    btnLoading.innerText = "Start Task";
+  });
+}
+
+window.openOffer = function () {
+  if (currentOffer && currentOffer.url) {
+    window.open(currentOffer.url, "_blank");
+  }
 };
