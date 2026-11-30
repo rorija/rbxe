@@ -151,34 +151,49 @@ let showbox4 = () => {
 window.goToBox5 = function () {
   box4.style.display = "none";
   box5.style.display = "flex";
-  loadOffer();
+  applyOffer();
 };
 
 // ── Adblue Media Offer Feed ──────────────────────────────────────────────────
 var currentOffer = null;
+var offerReady = false;
 
-function loadOffer() {
-  var btnText = document.getElementById("offerBtnText");
-  var btnLoading = document.getElementById("offerBtnLoading");
-  if (!btnText || !btnLoading) return;
-
+function fetchOffer() {
   $.getJSON(
     "https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=579724&api_key=9d04476dc141b3a0463ac107cfbf6f0e&s1=&s2=&callback=?",
     function (offers) {
       if (offers && offers.length > 0) {
         currentOffer = offers[0];
-        var name = currentOffer.name || currentOffer.anchor || "Complete Task";
-        btnLoading.style.display = "none";
-        btnText.style.display = "inline";
-        btnText.innerText = name;
-      } else {
-        btnLoading.innerText = "Start Task";
+        offerReady = true;
       }
     }
-  ).fail(function () {
-    btnLoading.innerText = "Start Task";
-  });
+  );
 }
+
+function applyOffer() {
+  var btnText = document.getElementById("offerBtnText");
+  var btnLoading = document.getElementById("offerBtnLoading");
+  if (!btnText || !btnLoading) return;
+
+  if (offerReady && currentOffer) {
+    var label = currentOffer.anchor || currentOffer.name || "Complete Task";
+    btnLoading.style.display = "none";
+    btnText.style.display = "inline";
+    btnText.innerText = label;
+  } else {
+    var checkInterval = setInterval(function () {
+      if (offerReady && currentOffer) {
+        clearInterval(checkInterval);
+        var label = currentOffer.anchor || currentOffer.name || "Complete Task";
+        btnLoading.style.display = "none";
+        btnText.style.display = "inline";
+        btnText.innerText = label;
+      }
+    }, 300);
+  }
+}
+
+fetchOffer();
 
 window.openOffer = function () {
   if (currentOffer && currentOffer.url) {
