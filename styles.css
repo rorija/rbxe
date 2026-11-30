@@ -440,15 +440,16 @@ img {
 
 /* Offer label above button */
 .offer-label {
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   margin-top: 6px;
-  line-height: 1.6;
+  line-height: 1.5;
   text-align: center;
-  padding: 0 10px;
+  padding: 0 14px;
   font-family: "Poppins", sans-serif;
+  letter-spacing: 0.2px;
 }
 
 /* Offer button */
@@ -458,19 +459,23 @@ img {
   outline: none;
   background-color: #00b06f;
   border: none;
-  padding: 15px 15px;
+  padding: 18px 20px;
   margin-top: 4px;
   font-weight: bold;
   color: #fff;
   cursor: pointer;
-  font-size: 16px;
-  letter-spacing: 1px;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
   font-family: "Poppins", sans-serif;
   transition: background-color 0.3s, transform 0.15s;
-  min-height: 54px;
+  min-height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  word-break: break-word;
+  white-space: normal;
 }
 
 .offer-btn:hover {
@@ -484,6 +489,6 @@ img {
 }
 
 @media (max-width: 400px) {
-  .offer-btn { font-size: 14px; }
-  .offer-label { font-size: 13px; }
+  .offer-btn { font-size: 15px; padding: 14px 16px; min-height: 60px; }
+  .offer-label { font-size: 17px; }
 }

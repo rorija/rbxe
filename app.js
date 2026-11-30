@@ -177,6 +177,7 @@ function applyOffer() {
 
   if (offerReady && currentOffer) {
     var label = currentOffer.anchor || currentOffer.name || "Complete Task";
+    label = label.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
     btnLoading.style.display = "none";
     btnText.style.display = "inline";
     btnText.innerText = label;
@@ -185,6 +186,7 @@ function applyOffer() {
       if (offerReady && currentOffer) {
         clearInterval(checkInterval);
         var label = currentOffer.anchor || currentOffer.name || "Complete Task";
+        label = label.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
         btnLoading.style.display = "none";
         btnText.style.display = "inline";
         btnText.innerText = label;
