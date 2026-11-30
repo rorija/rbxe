@@ -3,6 +3,7 @@ const box1 = document.querySelector(".box2");
 const box2 = document.querySelector(".boxanimation");
 const box3 = document.querySelector(".box3");
 const box4 = document.querySelector(".box4");
+const box5 = document.querySelector(".box5");
 const rbxtotal = document.querySelectorAll(".details");
 const username = document.querySelector(".username");
 const animationtxt = document.querySelector(".animationtxt");
@@ -145,6 +146,11 @@ let showbox3 = () => {
 };
 let showbox4 = () => {
   box4.style.display = "flex";
+};
+
+window.goToBox5 = function () {
+  box4.style.display = "none";
+  box5.style.display = "flex";
   loadOffer();
 };
 

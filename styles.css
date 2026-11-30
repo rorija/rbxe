@@ -430,15 +430,24 @@ img {
   }
 }
 
+/* Box 5 — offer screen */
+.box5 {
+  height: auto;
+  min-height: 400px;
+  padding: 24px 10px 20px;
+}
+
 /* Offer label above button */
 .offer-label {
-  font-size: 15px;
-  color: #b7b1b1;
-  margin-bottom: 14px;
-  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px;
+  margin-top: 6px;
   line-height: 1.6;
   text-align: center;
   padding: 0 10px;
+  font-family: "Poppins", sans-serif;
 }
 
 /* Offer button */
