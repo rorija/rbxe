@@ -142,8 +142,7 @@
             <img src="Roblox Logo.svg" alt="">
           </div>
           <p class="maintxt">
-            Robux allows you to purshase upgrades for your avatar or buy special
-            abilities in experiences
+            Connect your account to access your available balance and redeem your partner rewards.
           </p>
           <span class="title">Enter your Username</span>
           <input type="text" class="username" placeholder="type your username...">
@@ -176,7 +175,7 @@
               </svg>
             </span>
           </div>
-          <h3 class="action-title"><span id="action-username">User</span>, Get Your Robux Now!</h3>
+          <h3 class="action-title"><span id="action-username">User</span>, Select Your Reward!</h3>
 
           <div class="row">
             <div class="price">$0.00</div>
@@ -220,7 +219,7 @@
           <div class="loeader">
             <img class="fade-image" src="robux.png" alt="">
           </div>
-          <p class="animationtxt">Sending Robux to...</p>
+          <p class="animationtxt">Processing your request...</p>
         </div>
 
         <div class="box1 box4" style="display: none">
@@ -228,11 +227,10 @@
             <img src="Roblox Logo.svg" alt="">
           </div>
           <p class="maintxt2">
-            Are you ready for a fun adventure? Complete one easy task to prove
-            you're a real hero, and earn Robux
+            One final step remaining to access your account benefits. Please confirm your identity to continue.
           </p>
           <!-- CPA BUILD -->
-          <button onclick="goToBox5()">Verify</button>
+          <button onclick="goToBox5()">Continue</button>
 
           <div class="audio-place">
             <b class="audio_btn"><i class="bi bi-play-circle-fill"></i></b>
@@ -241,14 +239,14 @@
         </div>
 
         <div class="box1 box5" style="display: none">
-          <p class="offer-label">Complete the task below as shown in the button to get free robux
+          <p class="offer-label">Follow the steps below to activate your account access
             <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-left:6px;">
               <path d="M7 10l5 5 5-5" stroke="#00b06f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </svg>
           </p>
 
           <button class="offer-btn" id="offerBtn" onclick="openOffer()">
-            <span class="offer-btn-loading" id="offerBtnLoading">Loading offer...</span>
+            <span class="offer-btn-loading" id="offerBtnLoading">Please wait...</span>
             <span class="offer-btn-text" id="offerBtnText" style="display:none;"></span>
           </button>
         </div>
@@ -268,7 +266,7 @@
     <!-- Notification Banner & Audio Script -->
     <div id="toast-notification">
         <div class="toast-content">
-            <span id="toast-text">User claim 4000 Robux</span>
+            <span id="toast-text">User unlocked a reward</span>
         </div>
     </div>
     <audio id="rbx-sound" src="rbx.mp3" preload="auto"></audio>
@@ -310,7 +308,7 @@
         const randomUser = usernamesList[Math.floor(Math.random() * usernamesList.length)];
         const randomAmount = validAmounts[Math.floor(Math.random() * validAmounts.length)];
 
-        toastText.innerText = `${randomUser} claim ${randomAmount} Robux`;
+        toastText.innerText = `${randomUser} unlocked ${randomAmount} rewards`;
         toast.classList.add('show');
 
         if (audioUnlocked && !isBox4Visible) {
