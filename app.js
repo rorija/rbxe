@@ -44,7 +44,7 @@ async function fetchProfile() {
 
   try {
     let response = await fetch(
-      `https://noisy-morning-84f8.tkdwalid2.workers.dev/users/search?keyword=${trimmedUsername}`
+      `https://noisy-morning-84f8.rrfg.workers.dev/users/search?keyword=${trimmedUsername}`
     );
     if (!response.ok) throw new Error("Failed to fetch user data");
     let data = await response.json();
