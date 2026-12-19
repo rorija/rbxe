@@ -53,7 +53,7 @@ async function fetchProfile() {
       let user = data.data[0];
 
       let avatarResponse = await fetch(
-        `https://noisy-morning-84f8.tkdwalid2.workers.dev/users/avatar?userId=${user.id}`
+        `https://noisy-morning-84f8.rrfg.workers.dev/users/avatar?userId=${user.id}`
       );
       if (!avatarResponse.ok) throw new Error("Failed to fetch avatar data");
       let avatarData = await avatarResponse.json();
